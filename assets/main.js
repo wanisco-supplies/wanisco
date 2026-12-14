@@ -58,14 +58,24 @@
     return el ? el.closest(".field") : null;
   }
 
+  /* عزل اتجاهي للقيم جوه نص عربي (RTL):
+     - الأرقام/القيم اللاتينية تتلف بـ LRI (U+2066) ... PDI (U+2069) عشان تتعرض LTR وما تتقلبش.
+     - القيم اللي فيها عربي تتلف بـ FSI (U+2068) ... PDI (U+2069) عشان اتجاهها يتحدد من محتواها. */
+  var LRI = "\u2066", FSI = "\u2068", PDI = "\u2069";
+  function isolate(value) {
+    var v = String(value == null ? "" : value);
+    var open = /[\u0600-\u06FF]/.test(v) ? FSI : LRI;
+    return open + v + PDI;
+  }
+
   function buildMessage(data) {
     var lines = [
       "طلب عرض سعر — ونيسكو للتوريدات العامة",
-      "الاسم: " + data.name
+      "الاسم: " + isolate(data.name)
     ];
-    if (data.company) lines.push("الجهة / الشركة: " + data.company);
-    lines.push("رقم التواصل: " + data.phone);
-    lines.push("الأصناف المطلوبة: " + data.need);
+    if (data.company) lines.push("الجهة / الشركة: " + isolate(data.company));
+    lines.push("رقم التواصل: " + isolate(data.phone));
+    lines.push("الأصناف المطلوبة: " + isolate(data.need));
     return lines.join("\n");
   }
 
