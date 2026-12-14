@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var WHATSAPP_NUMBER = "201157256499";
+  var WHATSAPP_NUMBER = "201113259201";
   var EMAIL = "mowaneys@gmail.com";
 
   /* ---------- سنة الفوتر ---------- */
